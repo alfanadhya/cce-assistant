@@ -17,6 +17,12 @@ def _secret(name, default=None):
     then .streamlit/secrets.toml (so plain scripts work locally too)."""
     if os.getenv(name):
         return os.getenv(name)
+    try:                                   # Streamlit Cloud: secrets live outside the repo -> st.secrets
+        import streamlit as st
+        if name in st.secrets:
+            return st.secrets[name]
+    except Exception:                      # noqa: BLE001 - no streamlit / no secrets file
+        pass
     path = ROOT / ".streamlit" / "secrets.toml"
     if path.exists():
         import tomllib

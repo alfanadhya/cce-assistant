@@ -1,0 +1,8 @@
+# Streamlit Community Cloud (CCE_MODE=cloud). No torch: Gemini does embeddings and text.
+# The local mode additionally needs: docling, sentence-transformers, pypdfium2 (see CLAUDE.md / WSL venv).
+streamlit>=1.40
+qdrant-client>=1.12
+rank-bm25
+google-genai
+numpy
+requests
